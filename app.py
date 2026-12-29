@@ -83,8 +83,13 @@ header[data-testid="stHeader"]{background:#fbfcfd;border-bottom:1px solid #e6e8e
  box-shadow:0 6px 16px rgba(35,70,160,.13)}
 [class*="st-key-card_"] button>div{width:100%;justify-content:flex-start;gap:.75rem}
 [class*="st-key-card_"] button>div::after{content:"›";margin-left:auto;font-size:22px;color:#737b8c}
-[class*="st-key-card_"] [data-testid="stIconMaterial"]{font-size:22px;width:37px;height:37px;
- display:flex;align-items:center;justify-content:center;border-radius:9px}
+[class*="st-key-card_"] button span:has([data-testid="stIconMaterial"]){flex:0 0 40px!important;
+ width:40px!important;height:40px!important;margin:0!important;display:flex;
+ align-items:center;justify-content:center;overflow:visible}
+[class*="st-key-card_"] [data-testid="stIconMaterial"]{box-sizing:border-box;flex:0 0 40px!important;
+ width:40px!important;min-width:40px!important;height:40px!important;margin:0!important;padding:0!important;
+ font-size:23px!important;line-height:40px!important;text-align:center;overflow:hidden;
+ display:flex;align-items:center;justify-content:center;border-radius:10px}
 
 [data-testid="stChatMessage"]{background:#fff;border:1px solid #e3e6ed;border-radius:12px;padding:1rem}
 [data-testid="stBottom"]>div{background:#f8f9fb}
