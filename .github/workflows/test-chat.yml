@@ -1,0 +1,13 @@
+name: Test chatbot
+on: workflow_dispatch
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -sS -i --max-time 120 -X POST "https://bilalxdeveloper.app.n8n.cloud/webhook/uniassist-chat" \
+            -H "X-Webhook-Secret: $SECRET" \
+            -H "Content-Type: application/json" \
+            -d '{"session_id":"test-1","message":"What are the admission requirements for BS Computer Science?","history":[]}'
+        env:
+          SECRET: ${{ secrets.N8N_WEBHOOK_SECRET }}
