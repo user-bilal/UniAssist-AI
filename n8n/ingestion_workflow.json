@@ -1,0 +1,233 @@
+{
+ "name": "UniAssist - Ingestion",
+ "nodes": [
+  {
+   "id": "Note",
+   "name": "Note",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    0,
+    -220
+   ],
+   "parameters": {
+    "content": "Chunk \u2192 embed \u2192 upsert by stable id.",
+    "width": 500,
+    "height": 120
+   }
+  },
+  {
+   "id": "Webhook",
+   "name": "Webhook",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    0
+   ],
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "uniassist-ingest",
+    "authentication": "headerAuth",
+    "responseMode": "responseNode",
+    "options": {}
+   },
+   "webhookId": "uniassist-ingest"
+  },
+  {
+   "id": "Chunk",
+   "name": "Chunk",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    200,
+    0
+   ],
+   "parameters": {
+    "jsCode": "const SIZE=1200, OVERLAP=200; // chunking config\nconst out=[];\nfor(const [i,d] of ($json.body?.documents||[]).entries()){\n  const t=String(d?.content||'').replace(/[ \\t]+/g,' ').trim();\n  if(!t||!d.id||!d.source){continue;}\n  for(let s=0,n=0;s<t.length;s+=SIZE-OVERLAP,n++){\n    const content=t.slice(s,s+SIZE), title=d.title||d.source;\n    out.push({json:{row:{id:`${d.source}:${d.id}:${n}`,title,source:d.source,category:d.category||'General',content,metadata:{chunk:n}},\n      body:{content:{parts:[{text:`title: ${title} | text: ${content}`}]},output_dimensionality:768}}});\n    if(s+SIZE>=t.length) break;\n  }\n}\nreturn out.length?out:[{json:{row:{},body:{}}}];"
+   }
+  },
+  {
+   "id": "Embed",
+   "name": "Embed",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    400,
+    0
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-embedding-2:embedContent",
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpHeaderAuth",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify($json.body) }}",
+    "options": {
+     "timeout": 30000,
+     "batching": {
+      "batch": {
+       "batchSize": 1,
+       "batchInterval": 1000
+      }
+     }
+    }
+   },
+   "onError": "continueRegularOutput",
+   "retryOnFail": true,
+   "maxTries": 3,
+   "waitBetweenTries": 2000
+  },
+  {
+   "id": "Merge",
+   "name": "Merge",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    600,
+    0
+   ],
+   "parameters": {
+    "jsCode": "const c=$('Chunk').all();\nreturn $input.all().map((x,i)=>({json:{body:{...c[i].json.row,embedding:x.json.embedding?JSON.stringify(x.json.embedding.values):null}}}));"
+   }
+  },
+  {
+   "id": "Upsert",
+   "name": "Upsert",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    800,
+    0
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "https://YOUR_PROJECT.supabase.co/rest/v1/documents?on_conflict=id",
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpHeaderAuth",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify($json.body) }}",
+    "options": {
+     "timeout": 30000
+    },
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "Prefer",
+       "value": "resolution=merge-duplicates,return=representation"
+      }
+     ]
+    }
+   },
+   "onError": "continueRegularOutput",
+   "retryOnFail": true,
+   "maxTries": 3,
+   "waitBetweenTries": 2000
+  },
+  {
+   "id": "Summary",
+   "name": "Summary",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1000,
+    0
+   ],
+   "parameters": {
+    "jsCode": "const r=$input.all(), c=$('Chunk').all();\nconst failed=r.map((x,i)=>x.json.error?(c[i]?.json.row.id||'invalid request'):null).filter(Boolean);\nconst docs=$('Webhook').first().json.body?.documents||[];\nconst skipped=docs.filter(d=>!d?.id||!d?.source||!String(d?.content||'').trim()).length;\nreturn [{json:{success:!failed.length&&!skipped,stored:r.length-failed.length,failed,skipped_invalid:skipped}}];"
+   }
+  },
+  {
+   "id": "Respond",
+   "name": "Respond",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.1,
+   "position": [
+    1200,
+    0
+   ],
+   "parameters": {
+    "respondWith": "json",
+    "responseBody": "={{ JSON.stringify($json) }}",
+    "options": {
+     "responseCode": "={{ $json.status || 200 }}"
+    }
+   }
+  }
+ ],
+ "connections": {
+  "Webhook": {
+   "main": [
+    [
+     {
+      "node": "Chunk",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Chunk": {
+   "main": [
+    [
+     {
+      "node": "Embed",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Embed": {
+   "main": [
+    [
+     {
+      "node": "Merge",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Merge": {
+   "main": [
+    [
+     {
+      "node": "Upsert",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Upsert": {
+   "main": [
+    [
+     {
+      "node": "Summary",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Summary": {
+   "main": [
+    [
+     {
+      "node": "Respond",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1"
+ }
+}

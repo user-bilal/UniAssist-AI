@@ -1,0 +1,31 @@
+id,category,question,answer,source,verification_status
+1,Programs,How long is BS Computer Science?,BS Computer Science takes 4 years.,university_faq.csv,DEMONSTRATION DATA — NOT OFFICIALLY VERIFIED BY SUPERIOR UNIVERSITY
+2,Departments,Which department offers BS Computer Science?,The Computing department.,university_faq.csv,DEMONSTRATION DATA — NOT OFFICIALLY VERIFIED BY SUPERIOR UNIVERSITY
+3,Programs,What will I study in BS Computer Science?,Mainly algorithms and software systems.,university_faq.csv,DEMONSTRATION DATA — NOT OFFICIALLY VERIFIED BY SUPERIOR UNIVERSITY
+4,Programs,How long is BS Software Engineering?,BS Software Engineering takes 4 years.,university_faq.csv,DEMONSTRATION DATA — NOT OFFICIALLY VERIFIED BY SUPERIOR UNIVERSITY
+5,Departments,Which department offers BS Software Engineering?,The Computing department.,university_faq.csv,DEMONSTRATION DATA — NOT OFFICIALLY VERIFIED BY SUPERIOR UNIVERSITY
+6,Programs,What will I study in BS Software Engineering?,Mainly software design and testing.,university_faq.csv,DEMONSTRATION DATA — NOT OFFICIALLY VERIFIED BY SUPERIOR UNIVERSITY
+7,Programs,How long is BS Artificial Intelligence?,BS Artificial Intelligence takes 4 years.,university_faq.csv,DEMONSTRATION DATA — NOT OFFICIALLY VERIFIED BY SUPERIOR UNIVERSITY
+8,Departments,Which department offers BS Artificial Intelligence?,The Computing department.,university_faq.csv,DEMONSTRATION DATA — NOT OFFICIALLY VERIFIED BY SUPERIOR UNIVERSITY
+9,Programs,What will I study in BS Artificial Intelligence?,Mainly machine learning.,university_faq.csv,DEMONSTRATION DATA — NOT OFFICIALLY VERIFIED BY SUPERIOR UNIVERSITY
+10,Programs,How long is BS Data Science?,BS Data Science takes 4 years.,university_faq.csv,DEMONSTRATION DATA — NOT OFFICIALLY VERIFIED BY SUPERIOR UNIVERSITY
+11,Departments,Which department offers BS Data Science?,The Computing department.,university_faq.csv,DEMONSTRATION DATA — NOT OFFICIALLY VERIFIED BY SUPERIOR UNIVERSITY
+12,Programs,What will I study in BS Data Science?,Mainly statistics and data analysis.,university_faq.csv,DEMONSTRATION DATA — NOT OFFICIALLY VERIFIED BY SUPERIOR UNIVERSITY
+13,Programs,How long is BBA?,BBA takes 4 years.,university_faq.csv,DEMONSTRATION DATA — NOT OFFICIALLY VERIFIED BY SUPERIOR UNIVERSITY
+14,Departments,Which department offers BBA?,The Management department.,university_faq.csv,DEMONSTRATION DATA — NOT OFFICIALLY VERIFIED BY SUPERIOR UNIVERSITY
+15,Programs,What will I study in BBA?,Mainly business and marketing.,university_faq.csv,DEMONSTRATION DATA — NOT OFFICIALLY VERIFIED BY SUPERIOR UNIVERSITY
+16,Programs,How long is BS Accounting and Finance?,BS Accounting and Finance takes 4 years.,university_faq.csv,DEMONSTRATION DATA — NOT OFFICIALLY VERIFIED BY SUPERIOR UNIVERSITY
+17,Departments,Which department offers BS Accounting and Finance?,The Management department.,university_faq.csv,DEMONSTRATION DATA — NOT OFFICIALLY VERIFIED BY SUPERIOR UNIVERSITY
+18,Programs,What will I study in BS Accounting and Finance?,Mainly accounting and investment.,university_faq.csv,DEMONSTRATION DATA — NOT OFFICIALLY VERIFIED BY SUPERIOR UNIVERSITY
+19,Programs,How long is BS Electrical Engineering?,BS Electrical Engineering takes 4 years.,university_faq.csv,DEMONSTRATION DATA — NOT OFFICIALLY VERIFIED BY SUPERIOR UNIVERSITY
+20,Departments,Which department offers BS Electrical Engineering?,The Engineering department.,university_faq.csv,DEMONSTRATION DATA — NOT OFFICIALLY VERIFIED BY SUPERIOR UNIVERSITY
+21,Programs,What will I study in BS Electrical Engineering?,Mainly circuits and power.,university_faq.csv,DEMONSTRATION DATA — NOT OFFICIALLY VERIFIED BY SUPERIOR UNIVERSITY
+22,Programs,How long is BS English?,BS English takes 4 years.,university_faq.csv,DEMONSTRATION DATA — NOT OFFICIALLY VERIFIED BY SUPERIOR UNIVERSITY
+23,Departments,Which department offers BS English?,The Humanities department.,university_faq.csv,DEMONSTRATION DATA — NOT OFFICIALLY VERIFIED BY SUPERIOR UNIVERSITY
+24,Programs,What will I study in BS English?,Mainly language and literature.,university_faq.csv,DEMONSTRATION DATA — NOT OFFICIALLY VERIFIED BY SUPERIOR UNIVERSITY
+25,Programs,How long is BS Psychology?,BS Psychology takes 4 years.,university_faq.csv,DEMONSTRATION DATA — NOT OFFICIALLY VERIFIED BY SUPERIOR UNIVERSITY
+26,Departments,Which department offers BS Psychology?,The Social Sciences department.,university_faq.csv,DEMONSTRATION DATA — NOT OFFICIALLY VERIFIED BY SUPERIOR UNIVERSITY
+27,Programs,What will I study in BS Psychology?,Mainly human behaviour.,university_faq.csv,DEMONSTRATION DATA — NOT OFFICIALLY VERIFIED BY SUPERIOR UNIVERSITY
+28,Programs,How long is MS Computer Science?,MS Computer Science takes 2 years.,university_faq.csv,DEMONSTRATION DATA — NOT OFFICIALLY VERIFIED BY SUPERIOR UNIVERSITY
+29,Departments,Which department offers MS Computer Science?,The Computing department.,university_faq.csv,DEMONSTRATION DATA — NOT OFFICIALLY VERIFIED BY SUPERIOR UNIVERSITY
+30,Programs,What will I study in MS Computer Science?,Mainly advanced computing research.,university_faq.csv,DEMONSTRATION DATA — NOT OFFICIALLY VERIFIED BY SUPERIOR UNIVERSITY

@@ -1,0 +1,11 @@
+policy_id,title,policy,verification_status
+R1,Semester system,"Two 16-week regular semesters (Fall, Spring) and an optional summer term",DEMONSTRATION DATA — NOT OFFICIALLY VERIFIED BY SUPERIOR UNIVERSITY
+R2,Attendance,Minimum 75% attendance per course to sit the final exam,DEMONSTRATION DATA — NOT OFFICIALLY VERIFIED BY SUPERIOR UNIVERSITY
+R3,Grading,GPA on a 4.0 scale,DEMONSTRATION DATA — NOT OFFICIALLY VERIFIED BY SUPERIOR UNIVERSITY
+R4,Examinations,"Midterm 30%, sessional work 20%, final 50%",DEMONSTRATION DATA — NOT OFFICIALLY VERIFIED BY SUPERIOR UNIVERSITY
+R5,Probation,CGPA below 2.0 results in academic probation,DEMONSTRATION DATA — NOT OFFICIALLY VERIFIED BY SUPERIOR UNIVERSITY
+R6,Course withdrawal,Allowed until week 10 with grade W,DEMONSTRATION DATA — NOT OFFICIALLY VERIFIED BY SUPERIOR UNIVERSITY
+R7,Retake,F grades must be repeated,DEMONSTRATION DATA — NOT OFFICIALLY VERIFIED BY SUPERIOR UNIVERSITY
+R8,Academic integrity,Plagiarism may lead to failing the course,DEMONSTRATION DATA — NOT OFFICIALLY VERIFIED BY SUPERIOR UNIVERSITY
+R9,Credit load,15 to 18 credit hours per semester is normal,DEMONSTRATION DATA — NOT OFFICIALLY VERIFIED BY SUPERIOR UNIVERSITY
+R10,Academic calendar,Fall starts in September and Spring in February,DEMONSTRATION DATA — NOT OFFICIALLY VERIFIED BY SUPERIOR UNIVERSITY

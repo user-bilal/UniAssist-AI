@@ -1,0 +1,11 @@
+program_id,program_name,degree_level,department,duration,description,verification_status
+P1,BS Computer Science,Undergraduate,Computing,4 years,Focuses on algorithms and software systems.,DEMONSTRATION DATA — NOT OFFICIALLY VERIFIED BY SUPERIOR UNIVERSITY
+P2,BS Software Engineering,Undergraduate,Computing,4 years,Focuses on software design and testing.,DEMONSTRATION DATA — NOT OFFICIALLY VERIFIED BY SUPERIOR UNIVERSITY
+P3,BS Artificial Intelligence,Undergraduate,Computing,4 years,Focuses on machine learning.,DEMONSTRATION DATA — NOT OFFICIALLY VERIFIED BY SUPERIOR UNIVERSITY
+P4,BS Data Science,Undergraduate,Computing,4 years,Focuses on statistics and data analysis.,DEMONSTRATION DATA — NOT OFFICIALLY VERIFIED BY SUPERIOR UNIVERSITY
+P5,BBA,Undergraduate,Management,4 years,Focuses on business and marketing.,DEMONSTRATION DATA — NOT OFFICIALLY VERIFIED BY SUPERIOR UNIVERSITY
+P6,BS Accounting and Finance,Undergraduate,Management,4 years,Focuses on accounting and investment.,DEMONSTRATION DATA — NOT OFFICIALLY VERIFIED BY SUPERIOR UNIVERSITY
+P7,BS Electrical Engineering,Undergraduate,Engineering,4 years,Focuses on circuits and power.,DEMONSTRATION DATA — NOT OFFICIALLY VERIFIED BY SUPERIOR UNIVERSITY
+P8,BS English,Undergraduate,Humanities,4 years,Focuses on language and literature.,DEMONSTRATION DATA — NOT OFFICIALLY VERIFIED BY SUPERIOR UNIVERSITY
+P9,BS Psychology,Undergraduate,Social Sciences,4 years,Focuses on human behaviour.,DEMONSTRATION DATA — NOT OFFICIALLY VERIFIED BY SUPERIOR UNIVERSITY
+P10,MS Computer Science,Graduate,Computing,2 years,Focuses on advanced computing research.,DEMONSTRATION DATA — NOT OFFICIALLY VERIFIED BY SUPERIOR UNIVERSITY
