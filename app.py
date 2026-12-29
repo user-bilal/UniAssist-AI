@@ -83,9 +83,14 @@ header[data-testid="stHeader"]{background:#fbfcfd;border-bottom:1px solid #e6e8e
  box-shadow:0 6px 16px rgba(35,70,160,.13)}
 [class*="st-key-card_"] button>div{width:100%;justify-content:flex-start;gap:.75rem}
 [class*="st-key-card_"] button>div::after{content:"›";margin-left:auto;font-size:22px;color:#737b8c}
-[class*="st-key-card_"] button span:has([data-testid="stIconMaterial"]){flex:0 0 40px!important;
- width:40px!important;height:40px!important;margin:0!important;display:flex;
- align-items:center;justify-content:center;overflow:visible}
+[class*="st-key-card_"] button :has([data-testid="stMarkdownContainer"]){display:flex;
+ align-items:center;justify-content:flex-start;gap:.75rem;width:100%;height:auto;overflow:visible}
+[class*="st-key-card_"] button span:has(>[data-testid="stIconMaterial"]:only-child){flex:0 0 40px!important;
+ width:40px!important;height:40px!important;margin:0!important;overflow:visible}
+[class*="st-key-card_"] [data-testid="stMarkdownContainer"]{display:block!important;flex:1 1 auto;
+ min-width:0;width:auto!important}
+[class*="st-key-card_"] [data-testid="stMarkdownContainer"] p{display:block;color:#1b2333;
+ font-size:15px;line-height:1.4;white-space:normal;text-align:left;margin:0}
 [class*="st-key-card_"] [data-testid="stIconMaterial"]{box-sizing:border-box;flex:0 0 40px!important;
  width:40px!important;min-width:40px!important;height:40px!important;margin:0!important;padding:0!important;
  font-size:23px!important;line-height:40px!important;text-align:center;overflow:hidden;
